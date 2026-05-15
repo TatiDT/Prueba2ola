@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Don Node - Pizzería</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+
+    <nav class="navbar navbar-dark bg-danger">
+        <div class="container">
+            <span class="navbar-brand fw-bold fs-4">Pizzería Don Node</span>
+            <a href="/pedidos/lista" class="btn btn-outline-light btn-sm">Ver pedidos</a>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4" style="max-width: 600px;">
+        <h2 class="mb-4">Nuevo Pedido</h2>
+
+        <form action="/pedidos" method="post">
+
+            <!-- Nombre cliente -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Nombre del cliente</label>
+                <input type="text" name="nombre" class="form-control" placeholder="Tu nombre" required>
+            </div>
+
+            <!-- Tamaño -->
+            <div class="mb-3">
+                <label class="form-label fw-bold">Tamaño de la pizza</label>
+                <div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tamaño" value="Chica" required>
+                        <label class="form-check-label">Chica — $3.990 (incluye 3 ingredientes, extra +$500 c/u)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tamaño" value="Mediana">
+                        <label class="form-check-label">Mediana — $5.990 (incluye 3 ingredientes, extra +$800
+                            c/u)</label>
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="tamaño" value="Grande">
+                        <label class="form-check-label">Grande — $8.490 (incluye 3 ingredientes, extra +$1.200
+                            c/u)</label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Ingredientes (hasta 3 incluidos, extras tienen costo
+                    adicional)</label>
+                <div class="row">
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Jamón">
+                            <label class="form-check-label">Jamón</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Queso extra">
+                            <label class="form-check-label">Queso extra</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Champiñones">
+                            <label class="form-check-label">Champiñones</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Aceitunas">
+                            <label class="form-check-label">Aceitunas</label>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Cebolla">
+                            <label class="form-check-label">Cebolla</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Pimentón">
+                            <label class="form-check-label">Pimentón</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Tocino">
+                            <label class="form-check-label">Tocino</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label fw-bold">Cantidad de pizzas</label>
+                <input type="number" name="cantidad" class="form-control" min="1" value="1" required
+                    style="max-width: 100px;">
+            </div>
+
+
+            <button type="submit" class="btn btn-danger w-100 fw-bold">Registrar Pedido</button>
+
+            <button type="button" class="btn btn-success w-100 fw-bold mt-2" onclick="confirmarPedido()">
+                Confirmar Pedido
+            </button>
+
+            <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
+                <div id="toastConfirmar" class="toast align-items-center text-white bg-success border-0" role="alert">
+                    <div class="d-flex">
+                        <div class="toast-body fw-bold">
+                            ¡Pedido confirmado con éxito!
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                            data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            </div>
+
+            <script>
+                function confirmarPedido() {
+                    const toast = new bootstrap.Toast(document.getElementById('toastConfirmar'));
+                    toast.show();
+                }
+            </script>
+
+        </form>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<footer class="footer-personalizado text-center">
+    &copy;Tatiana Abarca / Ana Campos
+
+</footer>
+
+</html>
