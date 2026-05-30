@@ -2,136 +2,591 @@
 <html lang="es">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Don Node - Pizzería</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Don Node - Pizzería</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: sans-serif;
+      background: #f3f3f0;
+    }
+
+    .navbar {
+      background: #C0392B;
+      padding: 0 1.5rem;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar-brand {
+      color: #fff;
+      font-size: 17px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .navbar-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      color: #fff;
+      border-radius: 8px;
+      padding: 5px 14px;
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .navbar-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .form-card {
+      background: #fff;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 12px;
+      padding: 1.5rem;
+      max-width: 580px;
+      margin: 1.5rem auto;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 500;
+      color: #111;
+      margin-bottom: 1.5rem;
+    }
+
+    .field {
+      margin-bottom: 1.25rem;
+    }
+
+    .field-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #666;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border: 0.5px solid #ccc;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 15px;
+      background: #fff;
+      color: #111;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #C0392B;
+      box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12);
+    }
+
+    .size-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .size-card {
+      border: 1.5px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 10px;
+      cursor: pointer;
+      text-align: center;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .size-card:hover {
+      border-color: #C0392B;
+      background: #fdf5f4;
+    }
+
+    .size-card.active {
+      border-color: #C0392B;
+      background: #fdf5f4;
+    }
+
+    .size-name {
+      font-size: 15px;
+      font-weight: 500;
+      color: #111;
+    }
+
+    .size-price {
+      font-size: 17px;
+      font-weight: 500;
+      color: #C0392B;
+      margin: 4px 0;
+    }
+
+    .size-note {
+      font-size: 11px;
+      color: #999;
+    }
+
+    .ing-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .ing-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+
+    .ing-chip:hover {
+      border-color: #C0392B;
+    }
+
+    .ing-chip.active {
+      border-color: #C0392B;
+      background: #fdf5f4;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      border: 1.5px solid #ccc;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .ing-chip.active .dot {
+      background: #C0392B;
+      border-color: #C0392B;
+    }
+
+    .ing-chip.active .dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 2px;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .ing-label {
+      font-size: 14px;
+      color: #111;
+    }
+
+    .badge-extra {
+      display: inline-block;
+      background: #fff3e0;
+      color: #e67e22;
+      font-size: 11px;
+      border-radius: 4px;
+      padding: 1px 6px;
+      margin-left: 6px;
+    }
+
+    .counter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+      background: #f5f5f5;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    .counter-label {
+      font-size: 13px;
+      color: #666;
+      flex: 1;
+    }
+
+    .counter-pills {
+      display: flex;
+      gap: 4px;
+    }
+
+    .pill {
+      width: 28px;
+      height: 8px;
+      border-radius: 4px;
+      background: #e0e0e0;
+      transition: background 0.2s;
+    }
+
+    .pill.filled {
+      background: #C0392B;
+    }
+
+    .qty-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #111;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .qty-btn:hover {
+      border-color: #C0392B;
+      color: #C0392B;
+    }
+
+    .qty-display {
+      font-size: 18px;
+      font-weight: 500;
+      min-width: 28px;
+      text-align: center;
+      color: #111;
+    }
+
+    .resumen {
+      background: #f9f9f9;
+      border: 0.5px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin: 1.25rem 0;
+    }
+
+    .resumen-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .resumen-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 500;
+      color: #111;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 0.5px solid #e0e0e0;
+    }
+
+    .btn-registrar {
+      width: 100%;
+      background: #C0392B;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn-registrar:hover {
+      background: #a93226;
+    }
+
+    .footer-txt {
+      text-align: center;
+      font-size: 12px;
+      color: #aaa;
+      margin-top: 1rem;
+    }
+  </style>
 </head>
 
 <body>
 
-
-    <nav class="navbar navbar-dark bg-danger">
-        <div class="container">
-            <span class="navbar-brand fw-bold fs-4">Pizzería Don Node</span>
-            <a href="/pedidos/lista" class="btn btn-outline-light btn-sm">Ver pedidos</a>
-        </div>
-    </nav>
-
-
-    <div class="container mt-4" style="max-width: 600px;">
-        <h2 class="mb-4">Nuevo Pedido</h2>
-
-        <form action="/pedidos" method="post">
-
-            <!-- Nombre cliente -->
-            <div class="mb-3">
-                <label class="form-label fw-bold">Nombre del cliente</label>
-                <input type="text" name="nombre" class="form-control" placeholder="Tu nombre" required>
-            </div>
-
-            <!-- Tamaño -->
-            <div class="mb-3">
-                <label class="form-label fw-bold">Tamaño de la pizza</label>
-                <div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="tamaño" value="Chica" required>
-                        <label class="form-check-label">Chica — $3.990 (incluye 3 ingredientes, extra +$500 c/u)</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="tamaño" value="Mediana">
-                        <label class="form-check-label">Mediana — $5.990 (incluye 3 ingredientes, extra +$800
-                            c/u)</label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="tamaño" value="Grande">
-                        <label class="form-check-label">Grande — $8.490 (incluye 3 ingredientes, extra +$1.200
-                            c/u)</label>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="mb-3">
-                <label class="form-label fw-bold">Ingredientes (hasta 3 incluidos, extras tienen costo
-                    adicional)</label>
-                <div class="row">
-                    <div class="col-6">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Jamón">
-                            <label class="form-check-label">Jamón</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Queso extra">
-                            <label class="form-check-label">Queso extra</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Champiñones">
-                            <label class="form-check-label">Champiñones</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Aceitunas">
-                            <label class="form-check-label">Aceitunas</label>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Cebolla">
-                            <label class="form-check-label">Cebolla</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Pimentón">
-                            <label class="form-check-label">Pimentón</label>
-                        </div>
-                        <div class="form-check">
-                            <input class="form-check-input" type="checkbox" name="ingredientes" value="Tocino">
-                            <label class="form-check-label">Tocino</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-            <div class="mb-3">
-                <label class="form-label fw-bold">Cantidad de pizzas</label>
-                <input type="number" name="cantidad" class="form-control" min="1" value="1" required
-                    style="max-width: 100px;">
-            </div>
-
-
-            <button type="submit" class="btn btn-danger w-100 fw-bold">Registrar Pedido</button>
-
-            <button type="button" class="btn btn-success w-100 fw-bold mt-2" onclick="confirmarPedido()">
-                Confirmar Pedido
-            </button>
-
-            <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999">
-                <div id="toastConfirmar" class="toast align-items-center text-white bg-success border-0" role="alert">
-                    <div class="d-flex">
-                        <div class="toast-body fw-bold">
-                            ¡Pedido confirmado con éxito!
-                        </div>
-                        <button type="button" class="btn-close btn-close-white me-2 m-auto"
-                            data-bs-dismiss="toast"></button>
-                    </div>
-                </div>
-            </div>
-
-            <script>
-                function confirmarPedido() {
-                    const toast = new bootstrap.Toast(document.getElementById('toastConfirmar'));
-                    toast.show();
-                }
-            </script>
-
-        </form>
+  <nav class="navbar">
+    <div class="navbar-brand">
+      <i class="ti ti-pizza" aria-hidden="true" style="font-size:20px"></i>
+      Pizzería Don Node
     </div>
+    <a href="/pedidos/lista" class="navbar-btn">Ver pedidos</a>
+  </nav>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <div class="form-card">
+    <h1 class="section-title">Nuevo pedido</h1>
+
+    <div id="msg-banner"
+      style="display:none; margin-bottom:12px; padding:10px 12px; border-radius:8px; font-size:14px;"></div>
+
+    <form action="/pedidos" method="post" id="form-pedido">
+
+
+      <div class="field">
+        <label class="field-label">Nombre del cliente</label>
+        <input type="text" name="nombre" placeholder="Tu nombre" required>
+      </div>
+
+
+      <div class="field">
+        <label class="field-label">Tamaño de la pizza</label>
+        <div class="size-grid">
+          <div class="size-card" data-size="Chica" data-base="3990" data-extra="500">
+            <div class="size-name">Chica</div>
+            <div class="size-price">$3.990</div>
+            <div class="size-note">Extra +$500 c/u</div>
+          </div>
+          <div class="size-card" data-size="Mediana" data-base="5990" data-extra="800">
+            <div class="size-name">Mediana</div>
+            <div class="size-price">$5.990</div>
+            <div class="size-note">Extra +$800 c/u</div>
+          </div>
+          <div class="size-card" data-size="Grande" data-base="8490" data-extra="1200">
+            <div class="size-name">Grande</div>
+            <div class="size-price">$8.490</div>
+            <div class="size-note">Extra +$1.200 c/u</div>
+          </div>
+        </div>
+        <input type="hidden" name="tamaño" id="input-tamano">
+      </div>
+
+
+      <div class="field">
+        <label class="field-label">Ingredientes <span style="font-weight:400;color:#aaa">(3 incluidos)</span></label>
+        <div class="ing-grid">
+          <div class="ing-chip" data-value="Jamón">
+            <div class="dot"></div><span class="ing-label">Jamón</span>
+          </div>
+          <div class="ing-chip" data-value="Cebolla">
+            <div class="dot"></div><span class="ing-label">Cebolla</span>
+          </div>
+          <div class="ing-chip" data-value="Queso extra">
+            <div class="dot"></div><span class="ing-label">Queso extra</span>
+          </div>
+          <div class="ing-chip" data-value="Pimentón">
+            <div class="dot"></div><span class="ing-label">Pimentón</span>
+          </div>
+          <div class="ing-chip" data-value="Champiñones">
+            <div class="dot"></div><span class="ing-label">Champiñones</span>
+          </div>
+          <div class="ing-chip" data-value="Tocino">
+            <div class="dot"></div><span class="ing-label">Tocino</span>
+          </div>
+          <div class="ing-chip" data-value="Aceitunas">
+            <div class="dot"></div><span class="ing-label">Aceitunas</span>
+          </div>
+        </div>
+        <div id="inputs-ingredientes"></div>
+        <div class="counter-bar">
+          <span class="counter-label" id="counter-label">0 de 3 incluidos</span>
+          <div class="counter-pills">
+            <div class="pill" id="p1"></div>
+            <div class="pill" id="p2"></div>
+            <div class="pill" id="p3"></div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="field">
+        <label class="field-label">Cantidad de pizzas</label>
+        <div class="qty-row">
+          <button type="button" class="qty-btn" id="btn-menos">−</button>
+          <span class="qty-display" id="qty-display">1</span>
+          <button type="button" class="qty-btn" id="btn-mas">+</button>
+          <input type="hidden" name="cantidad" id="cantidad-input" value="1">
+        </div>
+      </div>
+
+
+      <div class="resumen">
+        <div class="resumen-row"><span>Tamaño</span><span id="r-tamano">—</span></div>
+        <div class="resumen-row"><span>Ingredientes extra</span><span id="r-extras" style="color:#e67e22">—</span></div>
+        <div class="resumen-row"><span>Precio unitario</span><span id="r-unitario">—</span></div>
+        <div class="resumen-row"><span>Cantidad</span><span id="r-cantidad">1</span></div>
+        <div class="resumen-total"><span>Total estimado</span><span id="r-total" style="color:#C0392B">—</span></div>
+      </div>
+
+      <button type="submit" class="btn-registrar">Registrar pedido</button>
+    </form>
+
+    <p class="footer-txt">© Tatiana Abarca / Ana Campos</p>
+  </div>
+
+  <script>
+    function showBanner(message, type) {
+      var b = document.getElementById('msg-banner');
+      b.style.display = 'block';
+      b.textContent = message;
+      b.style.color = type === 'error' ? '#7f1d1d' : '#0f5132';
+      b.style.background = type === 'error' ? '#fee2e2' : '#d1e7dd';
+      // remover query string para que al recargar no aparezca otra vez
+      try {
+        var url = new URL(window.location.href);
+        url.searchParams.delete('error');
+        url.searchParams.delete('success');
+        history.replaceState({}, document.title, url.pathname + url.search);
+      } catch (e) { }
+    }
+
+    
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        if (params.has('error')) {
+          showBanner(decodeURIComponent(params.get('error')), 'error');
+        } else if (params.has('success')) {
+          showBanner(decodeURIComponent(params.get('success')), 'success');
+        }
+      } catch (e) { }
+    })();
+
+    let selectedSize = null, basePrice = 0, extraPrice = 0, qty = 1, selectedIngs = [];
+
+
+    document.querySelectorAll('.size-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        document.querySelectorAll('.size-card').forEach(function (c) { c.classList.remove('active'); });
+        card.classList.add('active');
+        selectedSize = card.dataset.size;
+        basePrice = parseInt(card.dataset.base);
+        extraPrice = parseInt(card.dataset.extra);
+        document.getElementById('input-tamano').value = selectedSize;
+        updateResumen();
+      });
+    });
+
+
+    document.querySelectorAll('.ing-chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var name = chip.dataset.value;
+        var idx = selectedIngs.indexOf(name);
+        if (idx === -1) {
+          selectedIngs.push(name);
+          chip.classList.add('active');
+        } else {
+          selectedIngs.splice(idx, 1);
+          chip.classList.remove('active');
+        }
+        updatePills();
+        updateIngLabels();
+        updateHiddenInputs();
+        updateResumen();
+      });
+    });
+
+    function updateHiddenInputs() {
+      var container = document.getElementById('inputs-ingredientes');
+      container.innerHTML = '';
+      selectedIngs.forEach(function (ing) {
+        var input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'ingredientes';
+        input.value = ing;
+        container.appendChild(input);
+      });
+    }
+
+    function updatePills() {
+      var n = selectedIngs.length;
+      for (var i = 1; i <= 3; i++) {
+        document.getElementById('p' + i).className = 'pill' + (i <= Math.min(n, 3) ? ' filled' : '');
+      }
+      var extras = Math.max(0, n - 3);
+      var label = document.getElementById('counter-label');
+      if (n <= 3) {
+        label.textContent = n + ' de 3 incluidos';
+        label.style.color = '';
+      } else {
+        label.textContent = n + ' ingredientes — ' + extras + ' extra' + (extras > 1 ? 's' : '') + ' con costo';
+        label.style.color = '#e67e22';
+      }
+    }
+
+    function updateIngLabels() {
+      document.querySelectorAll('.ing-chip').forEach(function (chip) {
+        var name = chip.dataset.value;
+        var idx = selectedIngs.indexOf(name);
+        var badge = chip.querySelector('.badge-extra');
+        if (badge) badge.remove();
+        if (idx >= 3) {
+          var b = document.createElement('span');
+          b.className = 'badge-extra';
+          b.textContent = '+costo';
+          chip.querySelector('.ing-label').after(b);
+        }
+      });
+    }
+
+
+    document.getElementById('btn-menos').addEventListener('click', function () { changeQty(-1); });
+    document.getElementById('btn-mas').addEventListener('click', function () { changeQty(1); });
+
+    function changeQty(d) {
+      qty = Math.max(1, qty + d);
+      document.getElementById('qty-display').textContent = qty;
+      document.getElementById('cantidad-input').value = qty;
+      document.getElementById('r-cantidad').textContent = qty;
+      updateResumen();
+    }
+
+    function fmt(n) { return '$' + n.toLocaleString('es-CL'); }
+
+    function updateResumen() {
+      if (!selectedSize) return;
+      var extras = Math.max(0, selectedIngs.length - 3);
+      var costoExtras = extras * extraPrice;
+      var unitario = basePrice + costoExtras;
+      var total = unitario * qty;
+      document.getElementById('r-tamano').textContent = selectedSize;
+      document.getElementById('r-extras').textContent = extras > 0 ? fmt(costoExtras) : '—';
+      document.getElementById('r-unitario').textContent = fmt(unitario);
+      document.getElementById('r-cantidad').textContent = qty;
+      document.getElementById('r-total').textContent = fmt(total);
+    }
+
+
+    document.getElementById('form-pedido').addEventListener('submit', function (e) {
+      if (!selectedSize) {
+        e.preventDefault();
+        showBanner('Por favor selecciona un tamaño de pizza. — Pizzería Don Node', 'error');
+        return;
+      }
+      if (selectedIngs.length < 3) {
+        e.preventDefault();
+        showBanner('Por favor selecciona al menos 3 ingredientes. — Pizzería Don Node', 'error');
+        return;
+      }
+    });
+  </script>
+
 </body>
-<footer class="footer-personalizado text-center">
-    &copy;Tatiana Abarca / Ana Campos
-
-</footer>
 
 </html>

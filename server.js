@@ -4,7 +4,7 @@ const port = 3000;
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-app.use('/pedidos', require('./src/rutes/pedidoRoutes'));
+app.use('/pedidos', require('./src/routes/pedidoRoutes'));
 app.use(express.static('public'));
 
 app.listen(port, () => {
